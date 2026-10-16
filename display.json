@@ -1,0 +1,16 @@
+{
+  "id": "Audio_AppleMusic",
+  "name": "Apple Music Interface",
+  "icon": "🎵",
+  "group": "Audio",
+  "subGroup": "Stream & Catalog",
+  "stage": "03b",
+  "kind": "web",
+  "class": "execution",
+  "entry": "index.html",
+  "tech": "web",
+  "app": "APK:Softapps/AUDIO/AUDIO.AppleMusic/index.html",
+  "description": "EVENT: APPLE MUSIC INTERFACE — MusicKit JS web player, catalog search, lossless/spatial audio tags, real-time Web Audio API spectrum analyzer, and APK broadcast bus bridge.",
+  "topic": "APK.audio/Gui/Softapps/Audio/AppleMusic",
+  "autostart": false
+}
