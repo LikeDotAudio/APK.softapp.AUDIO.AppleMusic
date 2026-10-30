@@ -1,12 +1,12 @@
-# 🎵 AUDIO.AppleMusic — Apple Music Interface & Analyzer
+# AUDIO.AppleMusic — Apple Music Interface
 
-An audio streaming and catalog discovery softapp for `APK.audio` featuring the official Apple MusicKit JS SDK, rich metadata playback, and real-time audio visualization.
+A single-page softapp for `APK.audio` laid out as an Apple Music player: catalog table, transport
+bar, format panel and a Web Audio spectrum view. It is a mock-up today. It loads the MusicKit JS
+SDK but does not configure it; its six catalog entries are test tones synthesised by a browser
+oscillator, and it publishes nothing on the bus.
 
-## Features
+- [Principles](Documentation/🏛Philosophy/PRINCIPLES.md) — what it keeps, and where it falls short of what it claims.
+- [Architecture](Documentation/🧩Manual and Artifacts/ARCHITECTURE.md) — how it is launched, its parts, and its data flow.
+- [Delivery](Documentation/🌍Publishing/DELIVERY.md) — which image carries it and where it lands.
 
-- **MusicKit JS v3 Integration**: Supports Apple Developer Tokens and Apple ID subscriber login for full-track streaming and library browsing.
-- **Audio Engineering Test Catalog**: Pre-loaded with reference tracks for audio calibration (Sine Sweeps, Pink Noise, Dynamic Range reference, Stereo Imaging tests).
-- **Format & Fidelity Badges**: Highlighting Apple Lossless (ALAC up to 24-bit/192kHz), Spatial Audio with Dolby Atmos, and Apple Digital Master metadata.
-- **Real-Time Spectrum Analyzer**: Web Audio API FFT frequency bars & oscilloscope visualizer running directly in the browser canvas.
-- **Queue & History**: Manage playback queues, track lists, search results, and volume controls.
-- **APK Bus Broadcast**: Publishes now-playing track state and timecode to `APK.audio/Gui/Softapps/Audio/AppleMusic/NowPlaying`.
+Remote: https://github.com/LikeDotAudio/APK.softapp.AUDIO.AppleMusic
