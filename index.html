@@ -649,6 +649,12 @@
       }
     }
 
+    /* The banner's "Play All Now": play the catalogue from the selected track. */
+    function playCurrentTrack() {
+      selectTrack(currentTrackIdx);
+      if (!isPlaying) playAudio();
+    }
+
     function playAudio() {
       isPlaying = true;
       document.getElementById('playBtn').textContent = '⏸';

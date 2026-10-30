@@ -38,8 +38,6 @@ MusicKit player, and its now-playing feed onto the bus, would be built.
 - **The format panel describes audio the page does not play.** Format comes from the catalog
   entry, and sample rate and bit depth (`index.html:537`, `index.html:538`) are fixed text. The
   oscillator runs at the browser's own rate.
-- **"Play All Now" throws.** The banner button calls `playCurrentTrack()` (`index.html:502`), which
-  is not defined anywhere in the page.
 - **The first volume is not the slider's.** Every start sets gain to 0.3 (`index.html:727`) while
   the slider shows 0.75 (`index.html:579`), until the slider is moved.
 - **Track time is a counter, not the audio.** A one-second interval advances to the next track at
