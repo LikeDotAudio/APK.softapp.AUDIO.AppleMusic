@@ -22,7 +22,7 @@ fallback colours in its `var(…, #hex)` keep it readable.
 | Page | `index.html` | Header, sidebar, catalog table, spectrum canvas, engine panel, transport bar; CSS and the UI script inline. Neutrals from `/FrontEnd/shared/apk-palette.css`; the Apple-red identity colours are local. |
 | Catalog and tone maths | `tones.js` | `CATALOG`: six test tones whose labels say what plays (`sine`, `triangle`, `pink`, `sweep`); `toneLabel`, `formatTime`, `sweepFrequencyAt`, `pinkNoise`, `matchCatalog`. Pure; CommonJS under Node. |
 | Audio engine | `index.html` `startAudioEngine` | An oscillator (sine/triangle, or an exponential sweep ramp) or a looping pink-noise buffer, then analyser and gain; gain starts at the slider's level. |
-| Visualizer | `index.html` `drawVisualizer` | A `requestAnimationFrame` loop drawing analyser bins as bars. |
+| Visualizer | `index.html` `drawVisualizer` | Hands the canvas and analyser to the shared `window.APKSpectrum.start` (`/FrontEnd/shared/apk-spectrum.js`) with this page's colours; a minimal local loop draws solid bars when the helper is not served (a checkout opened from disk). |
 | Tests | `test/` | `node --test`: tone maths and labels, and the page run in a vm over a stub DOM and Web Audio (no SDK, no prompt, no bus claim, each tone plays what its label says). |
 
 ## Data flow

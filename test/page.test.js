@@ -36,7 +36,7 @@ function el() {
 function param() { const calls = []; return { calls, setValueAtTime: (v, t) => calls.push(['set', v, t]), exponentialRampToValueAtTime: (v, t) => calls.push(['ramp', v, t]) }; }
 function node(extra) { return { connect() {}, disconnect() {}, start() { this.started = true; }, stop() {}, ...extra }; }
 
-function loadPage() {
+function loadPage({ shared = false } = {}) {
   const els = {}; const sources = []; let onload;
   const ctx = {
     console, Math, Set, Uint8Array, Float32Array, String, Object, Number,
@@ -52,6 +52,9 @@ function loadPage() {
     createBuffer(ch, len) { return { length: len, copyToChannel(data) { this.data = data; } }; }
     createBufferSource() { const o = node({ buffer: null, loop: false }); sources.push(o); return o; }
   };
+  if (shared) {
+    ctx.window.APKSpectrum = require(path.join(ROOT, '..', '..', '..', 'WEB.Frontend-Assets', 'SRC', 'FrontEnd', 'shared', 'apk-spectrum.js'));
+  }
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'tones.js'), 'utf8'), ctx, { filename: 'tones.js' });
   const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
@@ -75,4 +78,26 @@ test('the inline script runs; each tone plays what its label says', () => {
   vm.runInContext('selectTrack(2)', ctx);                // sweep: ramps to 20 kHz
   assert.deepEqual(sources[2].frequency.calls.map(c => c.slice(0, 2)), [['set', 20], ['ramp', 20000]]);
   assert.equal(els.specFormat.textContent, 'Sweep 20 Hz → 20 kHz');
+});
+
+const SHARED = path.join(ROOT, '..', '..', '..', 'WEB.Frontend-Assets', 'SRC', 'FrontEnd', 'shared', 'apk-spectrum.js');
+
+test('the spectrum is the shared apk-spectrum.js, with a local fallback', () => {
+  assert.match(html, /<script src="\/FrontEnd\/shared\/apk-spectrum\.js"><\/script>/);
+  const fallback = loadPage();                           // no APKSpectrum: the local loop runs
+  vm.runInContext('togglePlay()', fallback.ctx);
+  assert.equal(vm.runInContext('spectrum', fallback.ctx), null);
+});
+
+test('with APKSpectrum present the page hands it the canvas and analyser', { skip: !fs.existsSync(SHARED) }, () => {
+  const { ctx } = loadPage({ shared: true });
+  let started = null;
+  const real = ctx.window.APKSpectrum;
+  ctx.window.APKSpectrum = { start: (c, a, o) => { started = o; return { stop() {} }; }, bars: real.bars };
+  vm.runInContext('togglePlay()', ctx);
+  assert.equal(JSON.stringify(started.colors), JSON.stringify(['#fa2d48', '#ff5e7e', '#00e5ff']));  // vm realm: compare as JSON
+  assert.equal(started.background, '#080a0f');
+  // The shared geometry matches the old loop: bar width = canvas.width / bins * 2, gap 2.
+  const r = real.bars(new Uint8Array([255, 0]), 300, 140, started);
+  assert.equal(JSON.stringify(r[0]), JSON.stringify({ x: 0, y: 140 - 140 * 0.9, w: 298, h: 140 * 0.9 }));
 });

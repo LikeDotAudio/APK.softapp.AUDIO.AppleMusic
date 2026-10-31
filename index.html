@@ -580,6 +580,7 @@
     </div>
   </footer>
 
+  <script src="/FrontEnd/shared/apk-spectrum.js"></script>
   <script src="tones.js"></script>
   <script>
     // CATALOG, toneLabel, formatTime, sweepFrequencyAt, pinkNoise, matchCatalog: tones.js
@@ -761,37 +762,36 @@
         oscNode = null;
       }
       if (animId) cancelAnimationFrame(animId);
+      if (spectrum) { spectrum.stop(); spectrum = null; }
     }
+
+    // The bars: the shared /FrontEnd/shared/apk-spectrum.js (WEB.Frontend-Assets).
+    // Opened from a checkout without it, a minimal local loop draws the same bars.
+    const SPECTRUM_LOOK = { background: '#080a0f', colors: ['#fa2d48', '#ff5e7e', '#00e5ff'], stops: [0, 0.7, 1],
+                            barScale: 2, gap: 2, heightRatio: 0.9 };
+    let spectrum = null;
 
     function drawVisualizer() {
       const canvas = document.getElementById('audioVisualizer');
-      const ctx = canvas.getContext('2d');
-      const bufferLength = analyserNode.frequencyBinCount;
-      const dataArray = new Uint8Array(bufferLength);
-
-      function render() {
-        animId = requestAnimationFrame(render);
-        analyserNode.getByteFrequencyData(dataArray);
-
-        ctx.fillStyle = '#080a0f';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const barWidth = (canvas.width / bufferLength) * 2;
-        let x = 0;
-
-        for (let i = 0; i < bufferLength; i++) {
-          const barHeight = (dataArray[i] / 255) * canvas.height * 0.9;
-          const gradient = ctx.createLinearGradient(0, canvas.height, 0, 0);
-          gradient.addColorStop(0, '#fa2d48');
-          gradient.addColorStop(0.7, '#ff5e7e');
-          gradient.addColorStop(1, '#00e5ff');
-
-          ctx.fillStyle = gradient;
-          ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
-          x += barWidth;
-        }
+      if (spectrum) spectrum.stop();
+      if (window.APKSpectrum) {
+        spectrum = window.APKSpectrum.start(canvas, analyserNode, SPECTRUM_LOOK);
+        return;
       }
-      render();
+      const ctx = canvas.getContext('2d');
+      const data = new Uint8Array(analyserNode.frequencyBinCount);
+      const w = (canvas.width / data.length) * SPECTRUM_LOOK.barScale;
+      (function render() {
+        animId = requestAnimationFrame(render);
+        analyserNode.getByteFrequencyData(data);
+        ctx.fillStyle = SPECTRUM_LOOK.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = SPECTRUM_LOOK.colors[0];
+        for (let i = 0; i < data.length && i * w < canvas.width; i++) {
+          const h = (data[i] / 255) * canvas.height * SPECTRUM_LOOK.heightRatio;
+          ctx.fillRect(i * w, canvas.height - h, w - SPECTRUM_LOOK.gap, h);
+        }
+      })();
     }
 
     function switchCategory(cat, el) {
