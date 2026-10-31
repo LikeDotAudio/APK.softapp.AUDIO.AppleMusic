@@ -19,7 +19,6 @@
       --ink-muted: var(--pal-ink-700, #444444);
       --apple: #fa2d48;
       --apple-glow: rgba(250, 45, 72, 0.28);
-      --cyan: #00e5ff;
       --green: #00ff66;
       --purple: #b388ff;
     }
@@ -240,7 +239,7 @@
       text-transform: uppercase;
       background: rgba(255, 255, 255, 0.1);
     }
-    .badge-lossless { color: var(--cyan); background: rgba(0, 229, 255, 0.12); }
+    .badge-lossless { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
     .badge-spatial { color: var(--purple); background: rgba(179, 136, 255, 0.12); }
 
     /* Track List Table */
@@ -305,7 +304,7 @@
     .visualizer-title {
       font-size: 12px;
       font-weight: 700;
-      color: var(--cyan);
+      color: var(--accent);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -541,7 +540,7 @@
       </div>
 
       <div style="background:var(--panel); border:1px solid var(--border); padding:14px; border-radius:8px;">
-        <div style="font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:6px;">APPLE MUSIC</div>
+        <div style="font-size:11px; font-weight:700; color:var(--accent); margin-bottom:6px;">APPLE MUSIC</div>
         <div id="mkStatus" style="font-size:12px; color:var(--ink-dim);">
           Not connected. MusicKit is not loaded and nothing asks for a developer token; see the wiki's Architecture page for how a connection would be built.
         </div>
