@@ -11,6 +11,5 @@
   "tech": "web",
   "app": "APK:Softapps/AUDIO/AUDIO.AppleMusic/index.html",
   "description": "EVENT: APPLE MUSIC INTERFACE (MOCK-UP) — an Apple Music-style player layout over six test tones the browser synthesises (sine, triangle, pink noise, log sweep), with a Web Audio spectrum view. No Apple Music connection, no MusicKit, and nothing published on the bus.",
-  "topic": "APK.audio/Gui/Softapps/Audio/AppleMusic",
   "autostart": false
 }

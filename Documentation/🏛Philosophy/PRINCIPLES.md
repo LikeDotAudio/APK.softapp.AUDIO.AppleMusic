@@ -29,4 +29,5 @@ onto the bus, would be built (see Architecture, "If Apple Music is ever connecte
 - **README-level features with no code.** There is no Apple Music catalogue, queue, history or
   streaming; the sidebar's other views say "Not built" when chosen.
 - **Inert manifest keys.** `app`, `kind`, `class` and `autostart` are ignored for a folder under
-  Softapps (`server.py` `project_apps`). `topic` is only the display's identity.
+  Softapps (`server.py` `project_apps`). There is no `topic` key: nothing is published, so the
+  display takes the default identity `APK.audio/Gui/Display/<id>` (checklist WS-03).

@@ -9,7 +9,7 @@ A mock-up of an Apple Music player softapp: catalog table, transport, engine pan
 ## Context map
 | Talks to | How (topic / endpoint / file / import) | Relationship |
 |---|---|---|
-| OS shell launcher | `display.json` (`id: Audio_AppleMusic`; `topic` is the display identity only) | Conformist |
+| OS shell launcher | `display.json` (`id: Audio_AppleMusic`; no `topic`: nothing is published, the default identity applies) | Conformist |
 | WEB.Frontend-Assets | `/FrontEnd/shared/apk-palette.css` | Conformist (shared palette) |
 
 ## Scorecard

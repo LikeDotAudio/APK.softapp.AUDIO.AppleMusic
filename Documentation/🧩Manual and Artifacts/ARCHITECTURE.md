@@ -36,8 +36,8 @@ fallback colours in its `var(…, #hex)` keep it readable.
    `durationSec`. Seeking only moves the counter.
 5. **Search.** Typing hides catalog rows whose title or artist does not match (`matchCatalog`).
 6. **Publish.** Nothing. No bus topic is written, no HTTP endpoint is called, and no Apple Music
-   API request is made. `display.json`'s `topic` is the display's identity in the OS catalogue
-   (WEB.OsApi gives every display one), not a publish.
+   API request is made. `display.json` declares no `topic` (a declared topic must be published,
+   checklist WS-03); the OS catalogue gives the display its default `APK.audio/Gui/Display/<id>`.
 
 ## If Apple Music is ever connected
 
