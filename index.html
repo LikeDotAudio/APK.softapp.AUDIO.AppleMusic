@@ -5,16 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apple Music Interface — APK.audio Softapp</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23fa2d48'/><path d='M68 25v38c0 7.7-6.3 14-14 14s-14-6.3-14-14 6.3-14 14-14c2.8 0 5.4.8 7.6 2.2V35.6L36 41.2V73c0 7.7-6.3 14-14 14s-14-6.3-14-14 6.3-14 14-14c2.8 0 5.4.8 7.6 2.2V32c0-3.3 2.5-6.2 5.8-6.7l28-5.3c3.5-.7 6.6 2 6.6 5.5v1.5z' fill='white'/></svg>">
-  <script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" async></script>
+  <!-- The shared palette (WEB.Frontend-Assets). The neutrals below read its fixed
+       dark tier-1 values; only the Apple-red identity colours are this page's own. -->
+  <link rel="stylesheet" href="/FrontEnd/shared/apk-palette.css">
   <style>
     :root {
-      --bg: #0d0f14;
-      --panel: #141822;
-      --panel-hover: #1c2230;
-      --border: #222a3a;
-      --ink: #f0f4fc;
-      --ink-dim: #8fa0be;
-      --ink-muted: #53627c;
+      --bg: var(--pal-ink-900, #121212);
+      --panel: var(--pal-ink-800, #1a1a1a);
+      --panel-hover: var(--pal-ink-600, #2c2c2c);
+      --border: var(--pal-ink-600, #2c2c2c);
+      --ink: var(--pal-ink-100, #e0e0e0);
+      --ink-dim: var(--pal-ink-300, #888888);
+      --ink-muted: var(--pal-ink-700, #444444);
       --apple: #fa2d48;
       --apple-glow: rgba(250, 45, 72, 0.28);
       --cyan: #00e5ff;
@@ -447,13 +449,12 @@
       </div>
       <div class="brand-text">
         <h1>Apple Music Interface</h1>
-        <span>APK.audio MusicKit Studio Stream</span>
+        <span>APK.audio mock-up · test tones</span>
       </div>
     </div>
 
     <div class="header-controls">
-      <button class="btn" onclick="openTokenConfig()">🔑 MusicKit Token</button>
-      <button class="btn btn-apple" id="authBtn" onclick="toggleAppleAuth()">Sign In with Apple ID</button>
+      <span class="btn" title="No Apple Music connection is built: no MusicKit, no sign-in, no developer token.">Mock-up · test tones only</span>
     </div>
   </header>
 
@@ -478,7 +479,7 @@
       <div>
         <div class="nav-group-title">APK Bus</div>
         <div style="font-size:11px; color:var(--ink-muted); line-height:1.4;">
-          Broadcasts now-playing metadata to <code>APK.audio/Gui/Softapps/Audio/AppleMusic/NowPlaying</code>
+          Not connected: this page publishes nothing on the bus.
         </div>
       </div>
     </aside>
@@ -494,24 +495,23 @@
         <div class="featured-art">🎚️</div>
         <div class="featured-info">
           <div>
-            <span class="badge-pill badge-lossless">ALAC 24-Bit / 96kHz</span>
-            <span class="badge-pill badge-spatial">Dolby Atmos</span>
+            <span class="badge-pill badge-lossless">Synthesised in the browser</span>
           </div>
-          <h2 id="bannerTitle">APK Studio Reference Calibration</h2>
-          <p id="bannerDesc">Studio alignment tones, high-dynamic acoustic mastering sweeps, and multi-channel spatial staging tracks.</p>
+          <h2 id="bannerTitle">APK Test Tones</h2>
+          <p id="bannerDesc">Sine, triangle, pink noise and a logarithmic sweep, made by Web Audio on this page. Not calibrated, not from Apple Music.</p>
           <button class="btn btn-apple" onclick="playCurrentTrack()">▶ Play All Now</button>
         </div>
       </div>
 
       <div>
-        <h3 style="margin: 0 0 12px 0; font-size:14px; color:var(--ink);">Audio Reference & Catalog Tracks</h3>
+        <h3 style="margin: 0 0 12px 0; font-size:14px; color:var(--ink);">Test tones</h3>
         <table class="track-list">
           <thead>
             <tr>
               <th style="width:30px;">#</th>
               <th>Title</th>
               <th>Artist</th>
-              <th>Format</th>
+              <th>Signal</th>
               <th>Time</th>
             </tr>
           </thead>
@@ -531,19 +531,19 @@
       <canvas id="audioVisualizer" width="300" height="140"></canvas>
 
       <div style="background:var(--panel); border:1px solid var(--border); padding:14px; border-radius:8px;">
-        <div style="font-size:11px; font-weight:700; color:var(--apple); margin-bottom:6px;">AUDIO ENGINE RESOLUTION</div>
+        <div style="font-size:11px; font-weight:700; color:var(--apple); margin-bottom:6px;">AUDIO ENGINE</div>
         <div style="font-size:12px; line-height:1.6;">
-          <div>Format: <strong id="specFormat">Apple Lossless (ALAC)</strong></div>
-          <div>Sample Rate: <strong id="specRate">96,000 Hz</strong></div>
-          <div>Bit Depth: <strong id="specBits">24-bit PCM</strong></div>
-          <div>Channels: <strong id="specChannels">2.0 Stereo</strong></div>
+          <div>Signal: <strong id="specFormat">—</strong></div>
+          <div>Sample Rate: <strong id="specRate">— (starts with playback)</strong></div>
+          <div>Samples: <strong id="specBits">32-bit float (Web Audio)</strong></div>
+          <div>Channels: <strong id="specChannels">1 (mono)</strong></div>
         </div>
       </div>
 
       <div style="background:var(--panel); border:1px solid var(--border); padding:14px; border-radius:8px;">
-        <div style="font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:6px;">MUSICKIT STATUS</div>
+        <div style="font-size:11px; font-weight:700; color:var(--cyan); margin-bottom:6px;">APPLE MUSIC</div>
         <div id="mkStatus" style="font-size:12px; color:var(--ink-dim);">
-          SDK: Initialized (Web Guest Mode). Provide developer token for private subscribers.
+          Not connected. MusicKit is not loaded and nothing asks for a developer token; see the wiki's Architecture page for how a connection would be built.
         </div>
       </div>
     </aside>
@@ -554,8 +554,8 @@
     <div class="player-left">
       <div class="player-art" id="bottomArt">🎵</div>
       <div class="player-meta">
-        <h4 id="bottomTitle">1kHz Precision Sine Calibration</h4>
-        <span id="bottomArtist">APK Acoustic Lab</span>
+        <h4 id="bottomTitle">1 kHz sine</h4>
+        <span id="bottomArtist">APK test tone</span>
       </div>
     </div>
 
@@ -570,30 +570,23 @@
         <div class="progress-bar" onclick="seekProgress(event)">
           <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
         </div>
-        <span id="timeTotal">3:30</span>
+        <span id="timeTotal">1:00</span>
       </div>
     </div>
 
     <div class="player-right">
       <span style="font-size:14px; color:var(--ink-dim);">🔊</span>
-      <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.75" oninput="setVolume(this.value)">
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.01" value="0.75" oninput="setVolume(this.value)">
     </div>
   </footer>
 
+  <script src="tones.js"></script>
   <script>
-    const CATALOG = [
-      { id: 1, title: "1kHz Precision Sine Calibration", artist: "APK Acoustic Lab", album: "Test Tones Vol. 1", duration: "1:00", durationSec: 60, format: "ALAC 24-bit/96kHz", freq: 1000, type: "sine" },
-      { id: 2, title: "Pink Noise Standard -20 LUFS", artist: "APK Acoustic Lab", album: "Test Tones Vol. 1", duration: "2:00", durationSec: 120, format: "ALAC 24-bit/96kHz", freq: 440, type: "pink" },
-      { id: 3, title: "Logarithmic Chirp Sweep (20Hz - 20kHz)", artist: "APK Acoustic Lab", album: "Acoustic Alignment", duration: "1:30", durationSec: 90, format: "ALAC 24-bit/192kHz", freq: 880, type: "sweep" },
-      { id: 4, title: "Stereo Imaging & Phase Verifier", artist: "Binaural Stages", album: "Spatial Testing", duration: "2:45", durationSec: 165, format: "Dolby Atmos", freq: 528, type: "sine" },
-      { id: 5, title: "Dynamic Transient Punch & Sub Bass", artist: "Transient Masters", album: "Sub Harmonic Reference", duration: "3:15", durationSec: 195, format: "Apple Digital Master", freq: 65, type: "sine" },
-      { id: 6, title: "Mid-Side Separation Diagnostic", artist: "Precision Audio", album: "Mastering Suite", duration: "2:10", durationSec: 130, format: "ALAC 24-bit/96kHz", freq: 350, type: "sine" }
-    ];
-
+    // CATALOG, toneLabel, formatTime, sweepFrequencyAt, pinkNoise, matchCatalog: tones.js
     let currentTrackIdx = 0;
     let isPlaying = false;
     let audioCtx = null;
-    let oscNode = null;
+    let oscNode = null;      // the playing source: an OscillatorNode or a looping noise buffer
     let gainNode = null;
     let analyserNode = null;
     let animId = null;
@@ -616,8 +609,8 @@
             </div>
           </td>
           <td>${t.artist}</td>
-          <td><span class="badge-pill badge-lossless">${t.format}</span></td>
-          <td>${t.duration}</td>
+          <td><span class="badge-pill badge-lossless">${toneLabel(t)}</span></td>
+          <td>${formatTime(t.durationSec)}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -627,6 +620,7 @@
     function selectTrack(idx) {
       currentTrackIdx = idx;
       initTracks();
+      elapsedSec = 0;
       if (isPlaying) {
         stopAudioEngine();
         startAudioEngine();
@@ -637,8 +631,8 @@
       const track = CATALOG[currentTrackIdx];
       document.getElementById('bottomTitle').textContent = track.title;
       document.getElementById('bottomArtist').textContent = track.artist;
-      document.getElementById('timeTotal').textContent = track.duration;
-      document.getElementById('specFormat').textContent = track.format;
+      document.getElementById('timeTotal').textContent = formatTime(track.durationSec);
+      document.getElementById('specFormat').textContent = toneLabel(track);
     }
 
     function togglePlay() {
@@ -688,9 +682,7 @@
           nextTrack();
           elapsedSec = 0;
         }
-        const min = Math.floor(elapsedSec / 60);
-        const sec = String(elapsedSec % 60).padStart(2, '0');
-        document.getElementById('timeCurrent').textContent = `${min}:${sec}`;
+        document.getElementById('timeCurrent').textContent = formatTime(elapsedSec);
         const pct = (elapsedSec / track.durationSec) * 100;
         document.getElementById('progressFill').style.width = pct + '%';
       }, 1000);
@@ -730,11 +722,30 @@
       analyserNode.fftSize = 64;
 
       gainNode = audioCtx.createGain();
-      gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      // Start at the slider's level, not a fixed one.
+      gainNode.gain.setValueAtTime(parseFloat(document.getElementById('volSlider').value), audioCtx.currentTime);
 
-      oscNode = audioCtx.createOscillator();
-      oscNode.type = track.type === 'sine' ? 'sine' : 'triangle';
-      oscNode.frequency.setValueAtTime(track.freq || 440, audioCtx.currentTime);
+      const now = audioCtx.currentTime;
+      document.getElementById('specRate').textContent = audioCtx.sampleRate.toLocaleString() + ' Hz';
+      if (track.kind === 'pink') {
+        // Two seconds of pink noise, looped.
+        const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+        buffer.copyToChannel(pinkNoise(buffer.length), 0);
+        oscNode = audioCtx.createBufferSource();
+        oscNode.buffer = buffer;
+        oscNode.loop = true;
+      } else {
+        oscNode = audioCtx.createOscillator();
+        oscNode.type = track.kind === 'triangle' ? 'triangle' : 'sine';
+        if (track.kind === 'sweep') {
+          // Resume the sweep where the timer is, then ramp exponentially to f1.
+          const left = Math.max(0.01, track.durationSec - elapsedSec);
+          oscNode.frequency.setValueAtTime(sweepFrequencyAt(elapsedSec, track.f0, track.f1, track.durationSec), now);
+          oscNode.frequency.exponentialRampToValueAtTime(track.f1, now + left);
+        } else {
+          oscNode.frequency.setValueAtTime(track.freq, now);
+        }
+      }
 
       oscNode.connect(analyserNode);
       analyserNode.connect(gainNode);
@@ -787,36 +798,26 @@
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       if (el) el.classList.add('active');
       const titles = {
-        'listen_now': 'APK Studio Reference Calibration',
-        'browse': 'Apple Music Global Catalog',
-        'spatial': 'Spatial Audio & Dolby Atmos Showcase',
-        'bench': 'Audio Engineering Bench Calibration',
-        'playlists': 'Custom Staging Playlists',
-        'recently': 'Recently Auditioned Tracks',
-        'spatial_tracks': 'Lossless Hi-Res Collection'
+        'listen_now': 'APK Test Tones',
+        'browse': 'Browse Catalog',
+        'spatial': 'Spatial Audio Showcase',
+        'bench': 'Audio Lab & Calibration',
+        'playlists': 'Playlists',
+        'recently': 'Recently Played',
+        'spatial_tracks': 'Lossless Albums'
       };
-      document.getElementById('bannerTitle').textContent = titles[cat] || 'Apple Music Catalog';
+      document.getElementById('bannerTitle').textContent = titles[cat] || 'APK Test Tones';
+      // Only the test tones exist; every other view would need Apple Music.
+      document.getElementById('bannerDesc').textContent = cat === 'listen_now'
+        ? 'Sine, triangle, pink noise and a logarithmic sweep, made by Web Audio on this page. Not calibrated, not from Apple Music.'
+        : 'Not built: this view needs an Apple Music connection, which this mock-up does not have. The test tones below are what plays.';
     }
 
     function handleSearch(q) {
-      // Filter list
-      const query = q.toLowerCase();
-      const rows = document.querySelectorAll('.track-row');
-      CATALOG.forEach((t, i) => {
-        const matches = t.title.toLowerCase().includes(query) || t.artist.toLowerCase().includes(query);
-        if (rows[i]) rows[i].style.display = matches ? '' : 'none';
+      const shown = new Set(matchCatalog(CATALOG, q));
+      document.querySelectorAll('.track-row').forEach((row, i) => {
+        row.style.display = shown.has(i) ? '' : 'none';
       });
-    }
-
-    function openTokenConfig() {
-      const token = prompt("Enter Apple Developer Token (JWT) for MusicKit:", "");
-      if (token) {
-        document.getElementById('mkStatus').textContent = "Developer token configured. Ready for subscriber login.";
-      }
-    }
-
-    function toggleAppleAuth() {
-      alert("Apple Music Sign-In: Ready for Apple ID subscriber authentication via MusicKit JS SDK.");
     }
 
     window.addEventListener('load', () => {
