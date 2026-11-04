@@ -243,24 +243,6 @@
     .badge-spatial { color: var(--purple); background: rgba(179, 136, 255, 0.12); }
 
     /* Track List Table */
-    .track-list {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
-    .track-list th {
-      text-align: left;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink-muted);
-      font-size: 11px;
-      text-transform: uppercase;
-    }
-    .track-list td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #141824;
-      color: var(--ink-dim);
-    }
     .track-row {
       cursor: pointer;
       transition: background 0.15s ease;
@@ -436,6 +418,7 @@
       cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="vendor/apk-table/apk-table.css">
 </head>
 <body>
 
@@ -504,20 +487,7 @@
 
       <div>
         <h3 style="margin: 0 0 12px 0; font-size:14px; color:var(--ink);">Test tones</h3>
-        <table class="track-list">
-          <thead>
-            <tr>
-              <th style="width:30px;">#</th>
-              <th>Title</th>
-              <th>Artist</th>
-              <th>Signal</th>
-              <th>Time</th>
-            </tr>
-          </thead>
-          <tbody id="trackTableBody">
-            <!-- Rendered by JS -->
-          </tbody>
-        </table>
+        <div id="trackTable" class="apk-table-host"></div>
       </div>
     </section>
 
@@ -581,6 +551,9 @@
 
   <script src="/FrontEnd/shared/apk-spectrum.js"></script>
   <script src="tones.js"></script>
+  <!-- THE ONE TABLE (FrontEnd/shared/apk-table.*, vendored; check.sh webshared) -->
+  <script src="vendor/apk-table/apk-table.js"></script>
+  <script src="track-table.js"></script>
   <script>
     // CATALOG, toneLabel, formatTime, sweepFrequencyAt, pinkNoise, matchCatalog: tones.js
     let currentTrackIdx = 0;
@@ -593,27 +566,13 @@
     let playTimer = null;
     let elapsedSec = 0;
 
+    let tracks = null;   // APKTable 'apple-music-tones' (track-table.js)
+    let shownTracks = null;   // the indices handleSearch() keeps, or null for all
     function initTracks() {
-      const tbody = document.getElementById('trackTableBody');
-      tbody.innerHTML = '';
-      CATALOG.forEach((t, i) => {
-        const tr = document.createElement('tr');
-        tr.className = 'track-row' + (i === currentTrackIdx ? ' active-track' : '');
-        tr.onclick = () => selectTrack(i);
-        tr.innerHTML = `
-          <td>${i + 1}</td>
-          <td>
-            <div class="track-name">
-              <div class="track-thumb">🎵</div>
-              <div>${t.title}</div>
-            </div>
-          </td>
-          <td>${t.artist}</td>
-          <td><span class="badge-pill badge-lossless">${toneLabel(t)}</span></td>
-          <td>${formatTime(t.durationSec)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+      if (typeof APKTable !== 'undefined') {
+        if (!tracks) tracks = trackTable(document.getElementById('trackTable'), { onSelect: selectTrack, isActive: (i) => i === currentTrackIdx });
+        tracks.setRows(trackRows(CATALOG, shownTracks));
+      }
       updateTrackDisplay();
     }
 
@@ -813,10 +772,8 @@
     }
 
     function handleSearch(q) {
-      const shown = new Set(matchCatalog(CATALOG, q));
-      document.querySelectorAll('.track-row').forEach((row, i) => {
-        row.style.display = shown.has(i) ? '' : 'none';
-      });
+      shownTracks = q ? new Set(matchCatalog(CATALOG, q)) : null;
+      if (tracks) tracks.setRows(trackRows(CATALOG, shownTracks));
     }
 
     window.addEventListener('load', () => {
