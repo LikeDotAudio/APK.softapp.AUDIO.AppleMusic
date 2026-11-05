@@ -549,6 +549,9 @@
     </div>
   </footer>
 
+  <!-- The SDK (vendored): ? help (F1), and a failure says what happened / why / do this. -->
+  <script src="./vendor/apk-contracts/apk-contracts.global.js"></script>
+  <script src="./vendor/apk-softapp/apk-softapp.js"></script>
   <script src="/FrontEnd/shared/apk-spectrum.js"></script>
   <script src="tones.js"></script>
   <!-- THE ONE TABLE (FrontEnd/shared/apk-table.*, vendored; check.sh webshared) -->
@@ -611,8 +614,27 @@
     function playAudio() {
       isPlaying = true;
       document.getElementById('playBtn').textContent = '⏸';
-      startAudioEngine();
+      if (!startAudioEngine()) return;
       startTimer();
+    }
+
+    /* Web Audio would not start: stop the transport and say why, with Retry. */
+    function audioFailed(codeOrErr, detail) {
+      isPlaying = false;
+      document.getElementById('playBtn').textContent = '▶';
+      stopTimer();
+      const sdk = window.APKSoftapp;
+      if (!sdk) { console.error('Web Audio did not start', codeOrErr); return; }
+      if (typeof codeOrErr !== 'string') {   // a thrown thing → its code, so the steps below stay on top
+        const p = sdk.explain(codeOrErr);
+        codeOrErr = p.code; detail = detail || p.detail;
+      }
+      sdk.showProblem(codeOrErr, {
+        subject: CATALOG[currentTrackIdx].title, detail,
+        fix: ['Press ▶ again: a browser only starts audio from a click or a key press on the page.',
+              'Check the tab is not muted (right-click the tab) and the system output device is on.'],
+        onRetry: playAudio,
+      });
     }
 
     function pauseAudio() {
@@ -670,10 +692,13 @@
     /* Web Audio API Engine & Visualizer */
     function startAudioEngine() {
       if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { audioFailed('unsupported_browser', 'this browser has no Web Audio (AudioContext)'); return false; }
+        try { audioCtx = new AC(); } catch (e) { audioFailed(e); return false; }
       }
       if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+        const resumed = audioCtx.resume();
+        if (resumed && resumed.catch) resumed.catch((e) => { stopAudioEngine(); audioFailed(e); });
       }
 
       const track = CATALOG[currentTrackIdx];
@@ -712,6 +737,7 @@
       oscNode.start();
 
       drawVisualizer();
+      return true;
     }
 
     function stopAudioEngine() {
@@ -777,6 +803,27 @@
     }
 
     window.addEventListener('load', () => {
+      if (window.APKSoftapp) window.APKSoftapp.describe({
+        name: 'Apple Music Interface',
+        does: 'A player laid out like Apple Music that plays browser-made test tones. No Apple Music connection (no MusicKit, no sign-in); nothing on the bus.',
+        inputs: [
+          { name: 'Test tones', from: 'made on this page by Web Audio (tones.js): sine, triangle, pink noise, log sweep', kind: 'audio' },
+          { name: 'Search', from: 'the search box: filters the tone table by title' },
+        ],
+        outputs: [
+          { name: 'Audio', to: "the browser's audio output (your speakers or headphones)", kind: 'audio' },
+          { name: 'Spectrum', to: 'the FFT canvas and the Audio Engine panel on the right' },
+        ],
+        controls: [
+          { name: 'Play / Pause', how: '▶ in the player bar, or "Play All Now" on the banner' },
+          { name: 'Previous / Next', how: '⏮ ⏭; a tone moves on by itself when its time runs out' },
+          { name: 'Pick a tone', how: 'click a row in the Test tones table' },
+          { name: 'Seek', how: 'click the progress bar' },
+          { name: 'Volume', how: 'the 🔊 slider' },
+          { name: 'Sidebar views', how: 'only Listen Now has content; the others say they need Apple Music' },
+        ],
+        problems: ['unsupported_browser', 'script_error'],
+      });
       initTracks();
       const canvas = document.getElementById('audioVisualizer');
       const ctx = canvas.getContext('2d');
