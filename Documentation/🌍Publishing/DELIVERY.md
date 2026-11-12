@@ -29,5 +29,14 @@ A softapp tile in the OS Launch Pad (group Audio), carried by the WEB.Frontend-A
 - **Shared palette** — the neutral colours now read the fixed dark tier-1 tokens of `/FrontEnd/shared/apk-palette.css` (WEB.Frontend-Assets, foundation W09), with inline fallbacks for a checkout opened from disk; the Apple-red identity colours stay local. The spectrum bars stay local: Frontend-Assets publishes no shared spectrum widget yet (handoff filed). Verified by `test/page.test.js`.
 - **Shared spectrum bars** — `drawVisualizer` now hands the canvas and analyser to `window.APKSpectrum.start` from `/FrontEnd/shared/apk-spectrum.js` (WEB.Frontend-Assets, W09 1fa0fe5e) with the page's background, gradient and bar geometry; the old ~25-line gradient loop is gone, and a minimal solid-bar loop remains only as the fallback when the helper is not served. Verified by `test/page.test.js` (script tag present; fallback path runs; with APKSpectrum the page passes its look, and the shared geometry equals the old loop's). `node --test` 12/12.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`f78d081`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`80b8996`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`d96b882`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`c6933de`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
