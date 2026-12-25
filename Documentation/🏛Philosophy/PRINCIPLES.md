@@ -11,7 +11,7 @@ onto the bus, would be built (see Architecture, "If Apple Music is ever connecte
 1. **One folder, one page, nothing to build.** The app is `index.html` plus `tones.js` (catalog
    and tone maths); no bundler. `display.json:10` (`"entry": "index.html"`) and `display.json:11`
    (`"tech": "web"`) are the two keys the softapp catalogue reads
-   (`PODS/POD.THIN/WEB.OsApi/SRC/server.py:2757`).
+   (`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`).
 2. **It runs in the browser and nowhere else.** No server, port, volume or config file. Sound is
    made with the Web Audio API (`startAudioEngine` in `index.html`).
 3. **The spectrum measures what is sounding.** The bars are read from an `AnalyserNode` placed on
@@ -24,10 +24,14 @@ onto the bus, would be built (see Architecture, "If Apple Music is ever connecte
 
 ## Where it breaks them
 
+- **The tone table is hidden.** The host has class `apk-table-host`, and `vendor/apk-table/apk-table.css:62`
+  sets `display: none` for that class. Seen in headless Chrome on 2026-12-24.
+- **The search box names Apple Music** in its placeholder (`index.html`).
+
 - **Track time is a counter, not the audio.** A one-second interval advances to the next track at
   the catalog's `durationSec`; seeking moves the counter (and the sweep's start point) only.
 - **README-level features with no code.** There is no Apple Music catalogue, queue, history or
   streaming; the sidebar's other views say "Not built" when chosen.
 - **Inert manifest keys.** `app`, `kind`, `class` and `autostart` are ignored for a folder under
-  Softapps (`server.py` `project_apps`). There is no `topic` key: nothing is published, so the
+  Softapps (`osapi/apps.py`). There is no `topic` key: nothing is published, so the
   display takes the default identity `APK.audio/Gui/Display/<id>` (checklist WS-03).

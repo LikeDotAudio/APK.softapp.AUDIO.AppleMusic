@@ -5,7 +5,7 @@
 The OS launcher finds the app through `display.json`. WEB.OsApi's `project_apps()` walks the
 repository, reads `entry` and `tech` from each folder's `display.json`, and files this folder as a
 `web` project app with the URL `/repo/PODS/POD.THIN/Softapps/AUDIO/AUDIO.AppleMusic/index.html`
-(`PODS/POD.THIN/WEB.OsApi/SRC/server.py:3838`). Opening it from the Launch Pad mounts that URL in an
+(`PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`). Opening it from the Launch Pad mounts that URL in an
 iframe (`PODS/POD.THIN/OS/Apps/Project/mount-project-app/mount-project-app.js:15`). The `app` key,
 `APK:Softapps/AUDIO/AUDIO.AppleMusic/index.html`, is the served path of the same file.
 

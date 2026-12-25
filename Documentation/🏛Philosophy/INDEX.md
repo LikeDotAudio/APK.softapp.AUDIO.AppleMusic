@@ -7,5 +7,6 @@ The principles this code keeps, each pointed at the code that keeps it.
 <!-- wiki:index -->
 | Page | What |
 |---|---|
+| [CHARACTER.md](CHARACTER.md) | Character — AUDIO.AppleMusic |
 | [PRINCIPLES.md](PRINCIPLES.md) | AUDIO.AppleMusic principles |
 <!-- /wiki:index -->
